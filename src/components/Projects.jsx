@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "../constants";
 
 export default function Projects({ selectedSlug, onSelectProject, onBackToTimeline, scrollRef }) {
@@ -310,7 +311,7 @@ function ProjectDetailView({ project, prevProject, nextProject, onSelectProject,
               }}
             >
               <span>LIVE DEMO</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -505,7 +506,7 @@ function ProjectDetailView({ project, prevProject, nextProject, onSelectProject,
               style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)" }}
             >
               <span>GITHUB</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
           )}
           {project.link && (
@@ -521,7 +522,7 @@ function ProjectDetailView({ project, prevProject, nextProject, onSelectProject,
               }}
             >
               <span>VISIT LIVE SITE</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
           )}
         </div>

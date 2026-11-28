@@ -1,5 +1,52 @@
 import { useState } from "react";
+import {
+  Box,
+  Braces,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  Flame,
+  GitCommitHorizontal,
+  Globe,
+  HardDrive,
+  Info,
+  Layers,
+  Network,
+  RefreshCw,
+  Send,
+  Terminal,
+  Triangle,
+  Zap,
+} from "lucide-react";
 import { CURRENTLY_LEARNING, TECH_CATEGORIES } from "../constants";
+
+const TECH_ICON_MAP = {
+  terminal: Terminal,
+  javascript: Braces,
+  coffee: Coffee,
+  database: Database,
+  deployed_code: Cpu,
+  layers: Layers,
+  html: Code2,
+  css: Globe,
+  storage: HardDrive,
+  bolt: Zap,
+  local_fire_department: Flame,
+  api: Globe,
+  send: Send,
+  commit: GitCommitHorizontal,
+  code: Code2,
+  sync: RefreshCw,
+  deployed_code_account: Box,
+  hub: Network,
+  change_history: Triangle,
+};
+
+function TechIcon({ name }) {
+  const Icon = TECH_ICON_MAP[name] || Code2;
+  return <Icon size={16} strokeWidth={1.75} aria-hidden="true" />;
+}
 
 const FILTER_TABS = [
   { id: "all", label: "ALL" },
@@ -132,9 +179,7 @@ export default function Tech() {
           </>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--text-muted)" }}>
-              info
-            </span>
+            <Info size={16} strokeWidth={1.75} style={{ color: "var(--text-muted)" }} aria-hidden="true" />
             <span className="font-mono text-[11px] tracking-[0.1em] uppercase" style={{ color: "var(--text-muted)" }}>
               SELECT OR HOVER A TECHNOLOGY BADGE TO VIEW FAMILIARITY &amp; PROJECT USAGE
             </span>
@@ -178,7 +223,7 @@ export default function Tech() {
                       color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
                     }}
                   >
-                    <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                    <TechIcon name={item.icon} />
                     <span
                       className="font-body text-[13px] font-medium"
                       style={{ color: "var(--text-primary)" }}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2, Copy } from "lucide-react";
 import { CONTACT, PROFILE } from "../constants";
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
@@ -150,7 +151,7 @@ export default function Contact() {
                     color: "var(--text-primary)",
                   }}
                 >
-                  <span className="material-symbols-outlined text-[14px]">content_copy</span>
+                  <Copy size={13} strokeWidth={1.75} aria-hidden="true" />
                   <span>{copied ? "COPIED" : "COPY EMAIL"}</span>
                 </button>
               </div>
@@ -204,9 +205,7 @@ export default function Contact() {
                     <span className="font-mono text-[11px] tracking-[0.12em] uppercase" style={{ color: "var(--text-primary)" }}>
                       {s.label}
                     </span>
-                    <span className="material-symbols-outlined text-[15px]" style={{ color: "var(--text-secondary)" }}>
-                      arrow_outward
-                    </span>
+                    <ArrowUpRight size={14} strokeWidth={1.75} style={{ color: "var(--text-secondary)" }} aria-hidden="true" />
                   </a>
                 ))}
               </div>
@@ -406,7 +405,7 @@ export default function Contact() {
                 }}
               >
                 <span>{status === "submitting" ? "SENDING..." : "SEND ENQUIRY"}</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
               </button>
               <p className="font-body text-[12px]" style={{ color: "var(--text-muted)" }}>
                 Your information will only be used to respond to your enquiry.
@@ -422,9 +421,7 @@ export default function Contact() {
                 }}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--text-primary)" }}>
-                    check_circle
-                  </span>
+                  <CheckCircle2 size={17} strokeWidth={1.75} style={{ color: "var(--text-primary)" }} aria-hidden="true" />
                   <span className="font-body text-[13px]" style={{ color: "var(--text-primary)" }}>
                     Your enquiry has been sent successfully to {CONTACT.email}.
                   </span>
@@ -442,9 +439,7 @@ export default function Contact() {
                 }}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--text-primary)" }}>
-                    error
-                  </span>
+                  <AlertCircle size={17} strokeWidth={1.75} style={{ color: "var(--text-primary)" }} aria-hidden="true" />
                   <span className="font-body text-[13px]" style={{ color: "var(--text-primary)" }}>
                     {errorMsg}
                   </span>

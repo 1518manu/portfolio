@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Download, ExternalLink, X } from "lucide-react";
 import { PROFILE } from "../constants";
 import resumePdf from "../assets/Manudev_B_S_SD.pdf";
 
@@ -60,7 +61,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               }}
             >
               <span>DOWNLOAD PDF</span>
-              <span className="material-symbols-outlined text-[15px]">download</span>
+              <Download size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <a
               href={resumePdf}
@@ -73,7 +74,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               }}
             >
               <span>OPEN</span>
-              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+              <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -82,7 +83,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               className="min-w-[38px] min-h-[38px] flex items-center justify-center border"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <X size={17} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>

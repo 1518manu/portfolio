@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { FileText, Moon, Sun } from "lucide-react";
 import { PROFILE } from "../constants";
 
 export const CHRONOS_SECTIONS = [
@@ -304,9 +305,11 @@ export default function ChronosShell({
               backgroundColor: "var(--bg-secondary)",
             }}
           >
-            <span className="material-symbols-outlined text-[18px]">
-              {theme === "dark" ? "light_mode" : "dark_mode"}
-            </span>
+            {theme === "dark" ? (
+              <Sun size={17} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Moon size={17} strokeWidth={1.75} aria-hidden="true" />
+            )}
           </button>
 
           <button
@@ -320,7 +323,7 @@ export default function ChronosShell({
             }}
           >
             <span>RESUME</span>
-            <span className="material-symbols-outlined text-[15px]">description</span>
+            <FileText size={14} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </header>

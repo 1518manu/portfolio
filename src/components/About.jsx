@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { ABOUT_TEXT, CONTACT, HERO_CONTENT, PROFILE } from "../constants";
 import portraitImg from "../assets/boy.png";
 import resumePdf from "../assets/Manudev_B_S_SD.pdf";
@@ -122,7 +123,7 @@ export default function About({ onNavigate, onOpenResume }) {
                 }}
               >
                 <span>DOWNLOAD RESUME</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+                <ArrowDown size={15} strokeWidth={1.75} aria-hidden="true" />
               </a>
               <button
                 type="button"
@@ -135,7 +136,7 @@ export default function About({ onNavigate, onOpenResume }) {
                 }}
               >
                 <span>VIEW RESUME</span>
-                <span className="material-symbols-outlined text-[16px]">visibility</span>
+                <Eye size={15} strokeWidth={1.75} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -148,7 +149,7 @@ export default function About({ onNavigate, onOpenResume }) {
                 }}
               >
                 <span>EXPLORE PROJECTS</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -164,7 +165,7 @@ export default function About({ onNavigate, onOpenResume }) {
                     style={{ color: "var(--text-secondary)" }}
                   >
                     <span>{s.label}</span>
-                    <span className="material-symbols-outlined text-[13px]">arrow_outward</span>
+                    <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                   {idx < CONTACT.socials.length - 1 && (
                     <span style={{ color: "var(--border-strong)" }}>/</span>

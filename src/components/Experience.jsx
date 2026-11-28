@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronDown, ChevronUp, Terminal } from "lucide-react";
 import { EXPERIENCE } from "../constants";
 
 export default function Experience() {
@@ -178,9 +179,11 @@ export default function Experience() {
                     aria-expanded={isMobileOpen}
                   >
                     <span>TOOLS USED ({exp.tools.length})</span>
-                    <span className="material-symbols-outlined text-[18px]">
-                      {isMobileOpen ? "expand_less" : "expand_more"}
-                    </span>
+                    {isMobileOpen ? (
+                      <ChevronUp size={17} strokeWidth={1.75} aria-hidden="true" />
+                    ) : (
+                      <ChevronDown size={17} strokeWidth={1.75} aria-hidden="true" />
+                    )}
                   </button>
                   {isMobileOpen && (
                     <div className="pt-3 flex flex-wrap gap-2">
@@ -229,9 +232,7 @@ export default function Experience() {
                   >
                     TOOLS &amp; TECHNOLOGIES
                   </span>
-                  <span className="material-symbols-outlined text-[16px]" style={{ color: "var(--text-muted)" }}>
-                    terminal
-                  </span>
+                  <Terminal size={15} strokeWidth={1.75} style={{ color: "var(--text-muted)" }} aria-hidden="true" />
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
