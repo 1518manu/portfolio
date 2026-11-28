@@ -1,96 +1,243 @@
-import React from "react";
-import { RiReactjsLine } from "react-icons/ri";
-import { SiHtml5, SiCss3, SiJavascript, SiTailwindcss } from "react-icons/si";
-import { motion } from "framer-motion";
-import { FiFramer } from "react-icons/fi";
-import { PROJECTS } from "../constants/index"; // Import projects array
+import { useState } from "react";
+import { CURRENTLY_LEARNING, TECH_CATEGORIES } from "../constants";
 
-const iconVariants = (duration) => ({
-  initial: { y: -10 },
-  animate: {
-    y: [10, -10],
-    transition: {
-      duration: duration,
-      ease: "linear",
-      repeat: Infinity,
-      repeatType: "reverse",
-    },
-  },
-});
+const FILTER_TABS = [
+  { id: "all", label: "ALL" },
+  { id: "languages", label: "LANGUAGES" },
+  { id: "web", label: "WEB" },
+  { id: "databases", label: "DATABASES & APIS" },
+  { id: "devops", label: "CLOUD & DEVOPS" },
+];
 
-const projectVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+export default function Tech() {
+  const [filter, setFilter] = useState("all");
+  const [activeTech, setActiveTech] = useState(null);
 
-const Tech = () => {
+  const visibleCategories =
+    filter === "all"
+      ? TECH_CATEGORIES
+      : TECH_CATEGORIES.filter((cat) => cat.id === filter);
+
+  const totalCount = TECH_CATEGORIES.reduce((acc, c) => acc + c.items.length, 0);
+
   return (
-    <div
-      name="tech"
-      className="border-b border-cyan-400 pb-20 lg:mb-60 w-full min-h-screen  text-black"
-    >
-      <motion.h1
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 0.5 }}
-        className="my-20 py-20 mb-2 text-center bg-gradient-to-r from-violet-900 via-pink-500 to-violet-900 bg-clip-text text-6xl tracking-tighther text-transparent"
+    <div className="relative flex flex-col w-full">
+      {/* Subtle Background Section Number */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none font-display font-bold text-[120px] md:text-[180px] leading-none absolute -top-6 right-0 opacity-[0.34]"
+        style={{ color: "var(--text-primary)" }}
       >
-        Technologies
-      </motion.h1>
-      <div className="flex flex-wrap items-center justify-center gap-4 max-w-screen-lg mx-auto px-4">
-        {[
-          { icon: <SiCss3 className="text-blue-500 text-2xl" />, duration: 2 },
-          { icon: <SiHtml5 className="text-orange-500 text-2xl" />, duration: 1 },
-          { icon: <SiJavascript className="text-yellow-400 text-2xl" />, duration: 2 },
-          { icon: <RiReactjsLine className="text-cyan-300 text-2xl" />, duration: 1 },
-          { icon: <SiTailwindcss className="text-teal-500 text-2xl" />, duration: 2 },
-          { icon: <FiFramer className="text-framer-motion text-2xl" />, duration: 1 },
-        ].map((tech, index) => (
-          <motion.div
-            key={index}
-            variants={iconVariants(tech.duration)}
-            initial="initial"
-            animate="animate"
-            className="rounded-2xl border-4 border-neutral-600 p-5"
+        02
+      </span>
+
+      {/* Header */}
+      <div className="flex flex-col gap-3 mb-8">
+        <div className="flex items-center justify-between">
+          <span
+            className="font-mono text-[11px] tracking-[0.14em] uppercase"
+            style={{ color: "var(--text-secondary)" }}
           >
-            {tech.icon}
-          </motion.div>
+            02 / 06 — TOOLS OF MY CRAFT
+          </span>
+
+        </div>
+        <h1
+          className="font-display text-[36px] md:text-[56px] font-medium leading-[1.1] tracking-[-0.025em]"
+          style={{ color: "var(--text-primary)" }}
+        >
+          Tools of My Craft.
+        </h1>
+        <p
+          className="font-body text-[15px] leading-[1.6] max-w-[65ch]"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          A curated inventory of programming languages, frontend frameworks, databases, and tools. Hover, focus, or tap any instrument to inspect familiarity and project context.
+        </p>
+      </div>
+
+      {/* Minimal Filter Bar */}
+      <div
+        aria-label="Technology categories"
+        role="tablist"
+        className="flex flex-wrap items-center gap-1.5 pb-5 mb-8 border-b"
+        style={{ borderColor: "var(--border-subtle)" }}
+      >
+        {FILTER_TABS.map((tab) => {
+          const isActive = filter === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setFilter(tab.id)}
+              className="min-h-[38px] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+              style={{
+                backgroundColor: isActive ? "var(--text-primary)" : "transparent",
+                color: isActive ? "var(--bg-main)" : "var(--text-secondary)",
+                fontWeight: isActive ? 500 : 400,
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Lightweight Contextual Info Panel (Non-blocking, updates on hover/focus/tap) */}
+      <div
+        className="mb-8 border p-4 min-h-[76px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors"
+        style={{
+          backgroundColor: "var(--bg-secondary)",
+          borderColor: activeTech ? "var(--border-strong)" : "var(--border-subtle)",
+        }}
+        aria-live="polite"
+      >
+        {activeTech ? (
+          <>
+            <div className="flex flex-col gap-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="font-headline text-[16px] font-medium"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {activeTech.name}
+                </span>
+                <span
+                  className="font-mono text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border"
+                  style={{
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-secondary)",
+                  }}
+                >
+                  {activeTech.familiarity}
+                </span>
+              </div>
+              <p className="font-body text-[13px]" style={{ color: "var(--text-secondary)" }}>
+                {activeTech.description}
+              </p>
+            </div>
+            <div className="flex flex-col sm:items-end gap-1 shrink-0">
+              <span
+                className="font-mono text-[10px] tracking-[0.12em] uppercase"
+                style={{ color: "var(--text-muted)" }}
+              >
+                CONTEXT
+              </span>
+              <span className="font-mono text-[11px]" style={{ color: "var(--text-primary)" }}>
+                {activeTech.projects.join(" · ")}
+              </span>
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px]" style={{ color: "var(--text-muted)" }}>
+              info
+            </span>
+            <span className="font-mono text-[11px] tracking-[0.1em] uppercase" style={{ color: "var(--text-muted)" }}>
+              SELECT OR HOVER A TECHNOLOGY BADGE TO VIEW FAMILIARITY &amp; PROJECT USAGE
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Categorized Badge Collection */}
+      <div className="flex flex-col gap-10">
+        {visibleCategories.map((category) => (
+          <section key={category.id} className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <h2
+                className="font-mono text-[13px] font-medium tracking-[0.12em] uppercase"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {category.index} / {category.title}
+              </h2>
+              <span
+                className="font-mono text-[11px] tracking-[0.14em]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                {String(category.items.length).padStart(2, "0")} ITEMS
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {category.items.map((item) => {
+                const isSelected = activeTech?.name === item.name;
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onMouseEnter={() => setActiveTech(item)}
+                    onFocus={() => setActiveTech(item)}
+                    onClick={() => setActiveTech(item)}
+                    className="h-[44px] px-4 border rounded-[4px] flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2"
+                    style={{
+                      backgroundColor: isSelected ? "var(--bg-elevated)" : "var(--bg-secondary)",
+                      borderColor: isSelected ? "var(--text-primary)" : "var(--border-subtle)",
+                      color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
+                    }}
+                  >
+                    <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                    <span
+                      className="font-body text-[13px] font-medium"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {item.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         ))}
       </div>
 
-      {/* Projects Section */}
-      <motion.h1
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 0.5 }}
-        className="my-20 py-20 mb-2 text-center bg-gradient-to-r from-violet-900 via-pink-500 to-violet-900 bg-clip-text text-6xl tracking-tighther text-transparent"
+      {/* Currently Learning Subsection */}
+      <div
+        className="mt-12 pt-8 border-t flex flex-col gap-4"
+        style={{ borderColor: "var(--border-subtle)" }}
       >
-        Projects
-      </motion.h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-screen-lg mx-auto px-4">
-        {PROJECTS.map((project, index) => (
-          <motion.div
-            key={index}
-            variants={projectVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.2 }}
-            className="rounded-xl border border-neutral-600 p-6 bg-gray-900 hover:bg-cyan-900 transition-colors"
+        <div className="flex items-center justify-between">
+          <span
+            className="font-mono text-[12px] tracking-[0.12em] uppercase"
+            style={{ color: "var(--text-secondary)" }}
           >
-            <h3 className="text-xl font-semibold text-cyan-300">{project.name}</h3>
-            <p className="mt-2 text-sm text-gray-300">{project.description}</p>
-            <button
-              onClick={() => window.open(project.link, "_blank")}
-              className="mt-4 mx-auto block py-2 px-4 text-sm font-medium text-black border-black bg-gradient-to-r from-pink-900  to-purple-900 hover:from-purple-900 hover:to-pink-900 rounded-lg shadow-lg transition-all duration-300"
+            CURRENTLY LEARNING // IN_PROGRESS
+          </span>
+          <span
+            className="font-mono text-[11px] tracking-[0.14em] uppercase"
+            style={{ color: "var(--text-muted)" }}
+          >
+            CONTINUOUS GROWTH
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {CURRENTLY_LEARNING.map((item) => (
+            <div
+              key={item.name}
+              className="p-4 border rounded-[4px] flex flex-col gap-2"
+              style={{
+                backgroundColor: "var(--bg-secondary)",
+                borderColor: "var(--border-subtle)",
+              }}
             >
-              Visit now
-            </button>
-          </motion.div>
-        ))}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-headline text-[16px] font-medium" style={{ color: "var(--text-primary)" }}>
+                  {item.name}
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.12em]" style={{ color: "var(--text-muted)" }}>
+                  {item.domain}
+                </span>
+              </div>
+              <p className="font-body text-[13px] leading-[1.5]" style={{ color: "var(--text-secondary)" }}>
+                {item.summary}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
-};
-
-export default Tech;
+}
